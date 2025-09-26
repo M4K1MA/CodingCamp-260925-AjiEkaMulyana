@@ -94,9 +94,33 @@ body {
   color: var(--white);
   text-align: center;
   position: relative;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.5), rgba(0, 0, 0, 0.765)), 
-    url("/assets/banner1.jpg");
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(255,255,255,0.5), rgba(0,0,0,0.765));
+  z-index: -1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
 }
 
 .hero h1 { 
@@ -282,13 +306,21 @@ section {
   gap: .8rem; 
 }
 .hq-image {
-  width: 150px; 
-  height: 150px; 
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
-  background: var(--gray) center/cover no-repeat; 
   border: 2px solid var(--text);
+  overflow: hidden;
   transition: .3s;
 }
+
+.hq-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .hq-image:hover { 
   transform: scale(1.05); 
   box-shadow: 0 6px 18px rgba(67, 59, 255, 0.25); 
